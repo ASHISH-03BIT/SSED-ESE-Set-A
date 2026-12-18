@@ -260,6 +260,14 @@ kubectl port-forward -n monitoring svc/prometheus 9090:9090
 
 In another terminal, run `kubectl port-forward -n monitoring svc/grafana 3001:3000`. Open Prometheus at `http://localhost:9090` and Grafana at `http://localhost:3001`. The demo Grafana login is `admin` / `admin`. The provisioned dashboard is **Online Bookstore Monitoring**.
 
+The dashboard export is `monitoring/online-bookstore-monitoring.json`.
+
+### PromQL query explanations
+
+- `sum(rate(http_requests_total[5m]))` reports the average HTTP request rate per second over the last five minutes.
+- `sum by (status_code) (http_requests_total)` groups the cumulative request counter by HTTP response code, such as 200 or 500.
+- `sum(rate(container_cpu_usage_seconds_total{namespace="bookstore", container!="", container!="POD"}[5m]))` sums container CPU time per second for containers in the bookstore Namespace; a value near 1 represents roughly one CPU core.
+
 ### Evidence
 
-Capture the Docker image build/push output, running Kubernetes Pods/Services/PVC, bookstore catalogue and successful demo order, backend `/metrics`, Prometheus target and query results, Grafana dashboard, and alert rule. Save screenshots under `evidence/` and include them in the final submission document.
+Capture the Docker image build/push output, running Kubernetes Pods/Services/PVC, bookstore catalogue and successful demo order, backend `/metrics`, Prometheus target and query results, Grafana dashboard, and alert rule. Paste the screenshots into the final submission document in this order.
